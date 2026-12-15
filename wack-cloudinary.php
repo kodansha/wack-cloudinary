@@ -4,7 +4,7 @@
  * Plugin Name: WACK Cloudinary
  * Plugin URI: https://packagist.org/packages/kodansha/wack-cloudinary
  * Description: Uploads the uploaded media files to Cloudinary.
- * Version: 0.0.1
+ * Version: 0.1.1
  * Author: KODANSHAtech LLC.
  * Author URI: https://github.com/kodansha
  * License: GPLv3 or later
