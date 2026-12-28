@@ -46,14 +46,15 @@ final class HandleUploadHook
 
         if (str_starts_with($file_type, 'image/') || $file_type === 'application/pdf') {
             $cloudinaryUploadJob = new CloudinaryUploadJob();
-            $cloudinaryUploadJob->data([
+            $response = $cloudinaryUploadJob->data([
                 'file_path' => $file_path,
                 'public_id' => $filename_without_ext,
                 'folder' => $upload_directory,
-                'resource_type' => 'image',
-                'type' => PluginSettings::get()->type(),
-                'notification_url' => PluginSettings::get()->notificationUrl(),
             ])->dispatch();
+
+            if (is_wp_error($response)) {
+                Utility::errorLog('Cloudinary Upload Error: Failed to send the async request. ' . $response->get_error_message());
+            }
         }
 
         return $upload;
