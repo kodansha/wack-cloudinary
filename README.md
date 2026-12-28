@@ -59,6 +59,7 @@ define('WACK_CLOUDINARY_SETTINGS', [
 
     // Optional: The username and password for the basic authentication.
     // If your WordPress is behind the basic authentication, you need to set this to work the async requests.
+    // The credentials are sent only to the same origin (scheme, host and port) as the WordPress site URL or admin URL.
     // Default: none
     'basic_auth' => [
         'username' => 'example-user',
@@ -70,6 +71,12 @@ define('WACK_CLOUDINARY_SETTINGS', [
 ### Upload media files
 
 After setting the above pre-requisites and configuration, when you upload a media file to the WordPres, the file is also uploaded to Cloudinary.
+
+Only files in the WordPress uploads directory are uploaded.
+
+As the upload is processed asynchronously, upload errors are not displayed on the screen but written to the log.
+If you have the [WACK Log plugin](https://packagist.org/packages/kodansha/wack-log) installed, they are output through it.
+Otherwise, they are output to the PHP error log.
 
 ## TODO
 
